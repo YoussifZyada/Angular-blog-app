@@ -1,0 +1,99 @@
+{
+  "users": [
+    {
+      "id": "user-1",
+      "name": "Ahmed Zyada",
+      "email": "Ahmedzyada@gmail.com",
+      "password": "Ahmed!2026"
+    },
+    {
+      "id": "user-2",
+      "name": "Zyad Zyada",
+      "email": "zyad.zyada@gmail.com",
+      "password": "Zyad@2026"
+    },
+    {
+      "id": "user-3",
+      "name": "RAhma Zyada",
+      "email": "rahm.zyada@gmail.com",
+      "password": "Rahma#2026"
+    },
+    {
+      "id": "user-4",
+      "name": "Marwa Sliem",
+      "email": "marwa.sliem@gmail.com",
+      "password": "Marwa$2026"
+    },
+    {
+      "id": "user-5",
+      "name": "Hassan Mohammed",
+      "email": "hassan.mohammed@gmail.com",
+      "password": "Hassan%2026"
+    }
+  ],
+  "articles": [
+    {
+      "id": "seed-1",
+      "title": "Building Interfaces Users Actually Enjoy",
+      "content": "Good user interfaces are based on simplicity. Clean layouts, easy navigation, and clear feedback at every step shape how users experience your product. Even small design decisions can significantly improve usability and satisfaction.",
+      "authorId": "user-1",
+      "authorName": "Ahmed Zyada",
+      "createdAt": "2026-04-01T10:00:00.000Z",
+      "updatedAt": "2026-04-01T10:00:00.000Z"
+    },
+    {
+      "id": "seed-2",
+      "title": "Keeping Content Ownership Simple and Secure",
+      "content": "Restricting edit and delete permissions to the original author is a simple but effective way to keep a content platform stable. Everyone can read articles, but only the creator has control over modifying or removing them.",
+      "authorId": "user-1",
+      "authorName": "Ahmed Zyada",
+      "createdAt": "2026-04-06T15:30:00.000Z",
+      "updatedAt": "2026-04-06T15:30:00.000Z"
+    },
+    {
+      "id": "seed-3",
+      "title": "Why TypeScript Is Worth Learning in 2026",
+      "content": "TypeScript has become a standard in modern web development. Its static typing helps catch errors early, and its tooling makes development smoother and more reliable. For large-scale JavaScript projects, it greatly improves maintainability.",
+      "authorId": "user-3",
+      "authorName": "RAhma Zyada",
+      "createdAt": "2026-04-10T09:15:00.000Z",
+      "updatedAt": "2026-04-10T09:15:00.000Z"
+    },
+    {
+      "id": "seed-4",
+      "title": "A Practical Guide to REST API Design",
+      "content": "Well-designed APIs should be consistent, predictable, and easy to use. Using clear endpoint names, correct HTTP methods, and proper status codes helps create scalable and maintainable backend systems.",
+      "authorId": "user-4",
+      "authorName": "Marwa Sliem",
+      "createdAt": "2026-04-14T11:45:00.000Z",
+      "updatedAt": "2026-04-14T11:45:00.000Z"
+    },
+    {
+      "id": "seed-5",
+      "title": "Getting Started with Angular Signals",
+      "content": "Angular Signals introduce a new way to handle reactive state in Angular applications. They make state updates more efficient by only re-rendering what actually changes, improving performance and clarity.",
+      "authorId": "user-5",
+      "authorName": "Hassan Mohammed",
+      "createdAt": "2026-04-18T14:00:00.000Z",
+      "updatedAt": "2026-04-18T14:00:00.000Z"
+    },
+    {
+      "id": "seed-6",
+      "title": "CSS Grid vs Flexbox: When to Use Which",
+      "content": "CSS Grid and Flexbox are both essential layout tools, but they serve different purposes. Flexbox works best for one-dimensional layouts, while Grid is ideal for complex two-dimensional layouts.",
+      "authorId": "user-3",
+      "authorName": "RAhma Zyada",
+      "createdAt": "2026-04-21T08:30:00.000Z",
+      "updatedAt": "2026-04-21T08:30:00.000Z"
+    },
+    {
+      "id": "1777061765536-7g6gvexe",
+      "title": "The Project",
+      "content": "This Angular Blog Application is designed as a full-featured project using Angular and a backend API like JSON Server. It includes authentication, article management (CRUD), and protected routes.\n\nThe app has four main pages: login, register, articles, and editor. Users can create accounts, log in, and manage their sessions using localStorage.\n\nOnly authenticated users can create articles, and they can only edit or delete their own posts. Visitors can read articles but cannot modify anything.\n\nRoute protection is handled using Angular Guards to restrict access to the editor page.\n\nThe project follows a modular architecture, with services handling API calls and guards managing access control. It also includes proper UI states like loading, empty, and error handling for a better user experience.",
+      "authorId": "user-2",
+      "authorName": "Zyad Zyada",
+      "createdAt": "2026-04-24T20:16:05.536Z",
+      "updatedAt": "2026-04-24T20:16:05.536Z"
+    }
+  ]
+}

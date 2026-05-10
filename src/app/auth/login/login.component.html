@@ -1,0 +1,164 @@
+<section class="auth-shell">
+
+  <!-- LEFT SIDE -->
+  <div class="auth-copy">
+
+    <div class="auth-badge">
+      <span></span>
+      Welcome Back
+    </div>
+
+    <h1 class="section-title">
+      Access Your <br />
+      Writing Space
+    </h1>
+
+    <p class="surface-copy">
+      Continue managing your articles, editing drafts,
+      and sharing your ideas with the community.
+    </p>
+
+    <!-- FEATURE LIST -->
+    <div class="auth-features">
+
+      <div class="feature-item">
+        <div class="feature-icon">✦</div>
+        <div>
+          <h4>Manage Articles</h4>
+          <p>Edit and organize your published content.</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">⚡</div>
+        <div>
+          <h4>Fast & Minimal</h4>
+          <p>Clean experience focused on writing.</p>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <div>
+          <h4>Private Account</h4>
+          <p>Your posts stay connected to your profile.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="auth-card">
+
+    <!-- TOP -->
+    <div class="auth-card-header">
+      <h2>Login</h2>
+      <p>Enter your credentials to continue</p>
+    </div>
+
+    <!-- FORM -->
+    <form
+      class="auth-form"
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      novalidate
+    >
+
+      <!-- ERROR -->
+      @if (errorMessage()) {
+        <div class="feedback error" role="alert">
+          <span>⚠</span>
+          <p>{{ errorMessage() }}</p>
+        </div>
+      }
+
+      <!-- EMAIL -->
+      <div class="form-field">
+
+        <label for="email">Email Address</label>
+
+        <div class="input-wrapper">
+          <span class="input-icon">✉</span>
+
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="Enter your email"
+          />
+        </div>
+
+        @if (controlError('email')) {
+          <p class="field-error">
+            {{ controlError('email') }}
+          </p>
+        }
+
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-field">
+
+        <label for="password">Password</label>
+
+        <div class="input-wrapper">
+          <span class="input-icon">🔒</span>
+
+          <input
+            id="password"
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+          />
+        </div>
+
+        @if (controlError('password')) {
+          <p class="field-error">
+            {{ controlError('password') }}
+          </p>
+        }
+
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="auth-actions">
+
+        <button
+          class="primary-button auth-submit"
+          type="submit"
+          [disabled]="isLoading()"
+        >
+
+          @if (isLoading()) {
+            <span class="loader-dot"></span>
+            Logging in...
+          } @else {
+            Login to Account
+          }
+
+        </button>
+
+      </div>
+
+      <!-- FOOTER -->
+      <div class="auth-footer">
+
+        <p class="auth-footnote">
+          Don't have an account?
+        </p>
+
+        <a class="register-link" routerLink="/register">
+          Create Account
+        </a>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</section>

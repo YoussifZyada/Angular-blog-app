@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.page-frame {
+  min-height: calc(100vh - 200px);
+  padding: 2rem 1.5rem;
+}

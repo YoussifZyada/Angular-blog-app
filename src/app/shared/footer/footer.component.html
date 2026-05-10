@@ -1,0 +1,105 @@
+<footer class="smart-footer">
+
+  <div class="footer-container">
+
+    <!-- CONTACT -->
+    <div class="footer-column">
+
+      <h4 class="column-title">Contact</h4>
+
+      <div class="contact-info">
+
+        <p class="contact-item">
+          <span class="contact-label">Name</span>
+          <span class="contact-value">{{ name }}</span>
+        </p>
+
+        <p class="contact-item">
+          <span class="contact-label">Address</span>
+          <span class="contact-value">{{ address }}</span>
+        </p>
+
+        <p class="contact-item">
+          <span class="contact-label">Phone</span>
+          <a [href]="'tel:' + phone" class="contact-link">
+            {{ phone }}
+          </a>
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- LINKS -->
+    <div class="footer-column">
+
+      <h4 class="column-title">Quick Links</h4>
+
+      <ul class="link-list">
+        <li><a routerLink="/home">Home</a></li>
+        <li><a routerLink="/articles">Articles</a></li>
+      </ul>
+
+    </div>
+
+    <!-- NEWSLETTER -->
+    <div class="footer-column">
+
+      <h4 class="column-title">Newsletter</h4>
+
+      <p class="footer-description">
+        Subscribe to get the latest articles delivered to your inbox.
+      </p>
+
+      <form class="newsletter-form" (ngSubmit)="subscribeNewsletter()">
+
+        <input
+          type="email"
+          class="newsletter-input"
+          placeholder="Enter your email"
+          [ngModel]="email()"
+          (ngModelChange)="email.set($event)"
+          name="email"
+          [disabled]="isSubscribing()"
+        />
+
+        <button
+          type="submit"
+          class="newsletter-btn"
+          [disabled]="isSubmitDisabled()"
+        >
+          {{ isSubscribing() ? 'Subscribing...' : 'Subscribe' }}
+        </button>
+
+      </form>
+
+      @if (subscriptionMessage()) {
+        <div
+          class="subscription-message"
+          [class.success]="subscriptionMessage().includes('✓')"
+          [class.error]="!subscriptionMessage().includes('✓')"
+        >
+          {{ subscriptionMessage() }}
+        </div>
+      }
+
+    </div>
+
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="footer-bottom">
+
+    <p class="copyright">
+      © {{ currentYear }} MyApp. All rights reserved.
+    </p>
+
+    <div class="footer-badges">
+      <span class="badge">Angular</span>
+      <span class="badge">Dark UI</span>
+      <span class="badge">v1.0</span>
+    </div>
+
+  </div>
+
+</footer>

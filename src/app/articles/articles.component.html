@@ -1,0 +1,157 @@
+<section class="articles-page">
+
+  <!-- HERO -->
+  <div class="hero-card articles-intro">
+    <div class="hero-content">
+      <p class="eyebrow">PUBLIC FEED</p>
+
+      <h1 class="section-title">
+        @if (searchQuery()) {
+          Results for "{{ searchQuery() }}"
+        } @else {
+          Discover Articles & Stories
+        }
+      </h1>
+
+      <p class="surface-copy">
+        @if (searchQuery()) {
+          Browse articles matching your search.
+        } @else {
+          Read posts from different authors, explore ideas,
+          and share your own content with the community.
+        }
+      </p>
+    </div>
+
+    @if (currentUser()) {
+      <div class="hero-action">
+        <a class="primary-button create-button" routerLink="/editor">
+          + Write New Article
+        </a>
+      </div>
+    }
+  </div>
+
+  <!-- LOADING -->
+  @if (isLoading()) {
+    <div class="state-card loading-state">
+      <app-loader label="Loading posts..."></app-loader>
+    </div>
+
+  <!-- ERROR -->
+  } @else if (errorMessage()) {
+    <div class="state-card feedback error" role="alert">
+      <h3>Something went wrong</h3>
+      <p>{{ errorMessage() }}</p>
+    </div>
+
+  <!-- EMPTY -->
+  } @else if (filteredArticles().length === 0) {
+    <div class="state-card empty-state">
+
+      <div class="empty-icon">📰</div>
+
+      <h2 class="section-title">
+        @if (searchQuery()) {
+          No matching articles
+        } @else {
+          No articles yet
+        }
+      </h2>
+
+      <p class="surface-copy">
+        @if (searchQuery()) {
+          Try searching with different keywords.
+        } @else {
+          Be the first person to publish a post.
+        }
+      </p>
+
+      @if (currentUser()) {
+        <a class="primary-button" routerLink="/editor">
+          Create First Article
+        </a>
+      }
+    </div>
+
+  <!-- ARTICLES -->
+  } @else {
+
+    <div class="articles-grid">
+
+      @for (article of filteredArticles(); track article.id) {
+
+        <article class="article-card">
+
+          <!-- TOP -->
+          <div class="article-top">
+
+            <div class="author-block">
+              <div class="author-avatar">
+                {{ article.authorName.charAt(0) }}
+              </div>
+
+              <div>
+                <p class="eyebrow">Author</p>
+                <h4>{{ article.authorName }}</h4>
+              </div>
+            </div>
+
+            <time class="article-date" [attr.datetime]="article.updatedAt">
+              {{ article.updatedAt | date: 'MMM d, y' }}
+            </time>
+
+          </div>
+
+          <!-- BODY -->
+          <div class="article-body">
+
+            <h2 class="article-title">
+              {{ article.title }}
+            </h2>
+
+            <p class="article-content">
+              {{ article.content }}
+            </p>
+
+          </div>
+
+          <!-- FOOTER -->
+          <div class="article-footer">
+
+            <button class="read-more-button">
+              Read More
+            </button>
+
+            @if (canEdit(article)) {
+
+              <div class="article-actions">
+
+                <a
+                  class="secondary-button"
+                  [routerLink]="['/editor', article.id]"
+                >
+                  Edit
+                </a>
+
+                <button
+                  class="secondary-button danger-button"
+                  type="button"
+                  (click)="deleteArticle(article)"
+                >
+                  Delete
+                </button>
+
+              </div>
+            }
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+  }
+
+</section>

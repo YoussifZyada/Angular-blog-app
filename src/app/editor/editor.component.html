@@ -1,0 +1,110 @@
+<section class="editor-shell">
+
+  <!-- HEADER -->
+  <div class="editor-header">
+
+    <div class="editor-intro">
+      <p class="eyebrow">Article editor</p>
+
+      <h1 class="section-title">
+        {{ title() }}
+      </h1>
+
+      <p class="surface-copy">
+        Build, update, and manage your articles in a focused writing space.
+      </p>
+    </div>
+
+    <a class="secondary-button back-button" routerLink="/articles">
+      ← Back to posts
+    </a>
+
+  </div>
+
+  <!-- LOADING -->
+  @if (isLoading()) {
+    <div class="state-card">
+      <app-loader label="Loading article..."></app-loader>
+    </div>
+
+  <!-- ERROR -->
+  } @else if (errorMessage()) {
+    <div class="state-card feedback error" role="alert">
+      {{ errorMessage() }}
+    </div>
+
+  <!-- FORM -->
+  } @else {
+
+    <form
+      class="editor-form"
+      [formGroup]="form"
+      (ngSubmit)="submit()"
+      novalidate
+    >
+
+      <div class="form-grid">
+
+        <!-- TITLE -->
+        <div class="form-field">
+
+          <label for="title">Title</label>
+
+          <input
+            id="title"
+            type="text"
+            formControlName="title"
+            placeholder="Enter article title..."
+          />
+
+          @if (controlError('title')) {
+            <p class="field-error">
+              {{ controlError('title') }}
+            </p>
+          }
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="form-field">
+
+          <label for="content">Content</label>
+
+          <textarea
+            id="content"
+            formControlName="content"
+            placeholder="Start writing your story..."
+          ></textarea>
+
+          @if (controlError('content')) {
+            <p class="field-error">
+              {{ controlError('content') }}
+            </p>
+          }
+
+        </div>
+
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="editor-actions">
+
+        <button
+          class="primary-button"
+          type="submit"
+          [disabled]="isSubmitting()"
+        >
+          @if (isSubmitting()) {
+            Saving...
+          } @else {
+            Save Article
+          }
+        </button>
+
+      </div>
+
+    </form>
+
+  }
+
+</section>

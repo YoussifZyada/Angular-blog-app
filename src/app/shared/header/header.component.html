@@ -1,0 +1,176 @@
+<header class="smart-header" [class.scrolled]="isScrolled">
+  <div class="header-container">
+    <div class="header-left">
+      <a class="brand" routerLink="/home" (click)="scrollToTop()">
+        <span class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </span>
+        <span class="brand-text">MyApp</span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <a routerLink="/home" routerLinkActive="nav-link-active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a routerLink="/articles" routerLinkActive="nav-link-active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Articles</span>
+        </a>
+
+        @if (isAuthenticated()) {
+          <a routerLink="/editor" routerLinkActive="nav-link-active" class="nav-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L18.5 2.5z"/>
+            </svg>
+            <span>Create</span>
+          </a>
+        }
+
+        <div class="search-container">
+          <button class="nav-link search-trigger" (click)="toggleSearch()" aria-label="Search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span>Search</span>
+          </button>
+
+          <div class="search-overlay" [class.active]="isSearchOpen" (click)="closeSearch()"></div>
+          <div class="search-panel" [class.active]="isSearchOpen">
+            <form (ngSubmit)="performSearch()" class="search-form">
+              <div class="search-input-wrapper">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input 
+                  type="text" 
+                  class="search-input" 
+                  placeholder="Search articles..." 
+                  [(ngModel)]="searchQuery"
+                  name="search"
+                  (keyup.escape)="closeSearch()"
+                  autofocus
+                >
+                <button type="button" class="search-close" (click)="closeSearch()" aria-label="Close search">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+<div class="header-right">
+      @if (isAuthenticated()) {
+      <div class="user-menu-dropdown" [class.active]="isUserMenuOpen">
+        <button type="button" class="user-chip" (click)="toggleUserMenu()" aria-expanded="isUserMenuOpen" aria-haspopup="true">
+          <span class="user-avatar">
+            {{ currentUser()?.name?.charAt(0)?.toUpperCase() || 'U' }}
+          </span>
+          <span class="user-name">{{ currentUser()?.name }}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="chevron-icon">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        <div class="dropdown-menu" [class.active]="isUserMenuOpen" aria-label="User menu">
+            <div class="dropdown-header">
+              <span class="dropdown-avatar">{{ currentUser()?.name?.charAt(0)?.toUpperCase() || 'U' }}</span>
+              <div class="dropdown-user-info">
+                <p class="dropdown-user-name">{{ currentUser()?.name }}</p>
+                <p class="dropdown-user-email">{{ currentUser()?.email }}</p>
+              </div>
+            </div>
+            <div class="dropdown-divider"></div>
+            <a routerLink="/editor" class="dropdown-item">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+              <span>New Article</span>
+            </a>
+            <button type="button" class="dropdown-item logout-btn" (click)="logout()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      } @else {
+        <div class="auth-buttons">
+          <a routerLink="/login" class="btn btn-ghost">Sign In</a>
+          <a routerLink="/register" class="btn btn-primary">Get Started</a>
+        </div>
+      }
+
+      <button class="mobile-menu-toggle" (click)="toggleMobileMenu()" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="menu-icon">
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" [class.active]="isMobileMenuOpen" (click)="closeMobileMenu()"></div>
+  <div class="mobile-menu" [class.active]="isMobileMenuOpen">
+    <div class="mobile-menu-content">
+      <a routerLink="/home" (click)="closeMobileMenu()" class="mobile-nav-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Home
+      </a>
+      <a routerLink="/articles" (click)="closeMobileMenu()" class="mobile-nav-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        Articles
+      </a>
+      @if (isAuthenticated()) {
+        <a routerLink="/editor" (click)="closeMobileMenu()" class="mobile-nav-link">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L18.5 2.5z"/>
+          </svg>
+          Create Article
+        </a>
+        <button type="button" class="mobile-nav-link logout-btn" (click)="logout(); closeMobileMenu()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Sign Out
+        </button>
+      } @else {
+        <a routerLink="/login" (click)="closeMobileMenu()" class="mobile-nav-link">Sign In</a>
+        <a routerLink="/register" (click)="closeMobileMenu()" class="mobile-nav-link">Get Started</a>
+      }
+    </div>
+  </div>
+</header>
